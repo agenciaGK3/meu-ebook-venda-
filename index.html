@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sua Máquina de Renda - Guia Completo para Micro SaaS</title>
+    <meta name="description" content="Guia prático para criar Micro SaaS lucrativo. Aprenda estrutura comprovada baseada em dados reais.">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            background: #ffffff;
+        }
+
+        header {
+            background: #ffffff;
+            border-bottom: 1px solid #ecf0f1;
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5em;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        .nav-button {
+            background: #3498db;
+            color: white;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 6px;
+            font-size: 0.95em;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .nav-button:hover {
+            background: #2980b9;
+        }
+
+        .hero {
+            background: #ffffff;
+            padding: 100px 40px;
+            text-align: center;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 2.8em;
+            margin-bottom: 20px;
+            color: #2c3e50;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        .hero-subtitle {
+            font-size: 1.3em;
+            color: #7f8c8d;
+            margin-bottom: 50px;
+            font-weight: 400;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: #3498db;
+            color: white;
+            padding: 16px 50px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.05em;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .cta-button:hover {
+            background: #2980b9;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(52, 152, 219, 0.2);
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        section {
+            padding: 80px 40px;
+            border-top: 1px solid #ecf0f1;
+        }
+
+        section h2 {
+            font-size: 2em;
+            margin-bottom: 40px;
+            color: #2c3e50;
+            font-weight: 700;
+        }
+
+        .intro-text {
+            font-size: 1.1em;
+            color: #34495e;
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+
+        .two-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        @media (max-width: 768px) {
+            .two-column {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero h1 {
+                font-size: 2em;
+            }
+            
+            .header-content {
+                padding: 0 20px;
+            }
+            
+            section {
+                padding: 40px 20px;
+            }
+            
+            .container {
+                padding: 0 20px;
+            }
+        }
+
+        .benefits-list {
+            list-style: none;
+        }
+
+        .benefits-list li {
+            padding: 15px 0;
+            padding-left: 35px;
+            position: relative;
+            color: #34495e;
+            font-size: 1.05em;
+        }
+
+        .benefits-list li:before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: #3498db;
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            margin: 50px 0;
+        }
+
+        .stat-box {
+            text-align: center;
+            padding: 30px;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+
+        .stat-number {
+            font-size: 2.5em;
+            font-weight: 700;
+            color: #3498db;
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            color: #7f8c8d;
+            font-size: 0.95em;
+        }
+
+        @media (max-width: 768px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .process-steps {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin: 40px 0;
+        }
+
+        .step {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 8px;
+            text-align: center;
+            border-left: 4px solid #3498db;
+        }
+
+        .step-number {
+            display: inline-block;
+            width: 50px;
+            height: 50px;
+            background: #3498db;
+            color: white;
+            border-radius: 50%;
+            line-height: 50px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+        }
+
+        .step-title {
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+
+        .step-desc {
+            color: #7f8c8d;
+            font-size: 0.9em;
+        }
+
+        @media (max-width: 768px) {
+            .process-steps {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .testimonial {
+            background: #f8f9fa;
+            padding: 40px;
+            border-radius: 8px;
+            border-left: 4px solid #3498db;
+            margin: 40px 0;
+        }
+
+        .quote {
+            font-size: 1.1em;
+            color: #34495e;
+            font-style: italic;
+            margin-bottom: 15px;
+        }
+
+        .author {
+            color: #7f8c8d;
+            font-size: 0.95em;
+        }
+
+        .faq {
+            margin: 30px 0;
+        }
+
+        .faq-item {
+            background: #f8f9fa;
+            margin-bottom: 15px;
+            border-radius: 6px;
+            border-left: 4px solid #ecf0f1;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .faq-item:hover {
+            border-left-color: #3498db;
+        }
+
+        .faq-question {
+            padding: 20px;
+            font-weight: 600;
+            color: #2c3e50;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .faq-icon {
+            color: #3498db;
+            font-size: 1.2em;
+        }
+
+        .faq-answer {
+            display: none;
+            padding: 0 20px 20px 20px;
+            color: #34495e;
+            line-height: 1.8;
+        }
+
+        .faq-item.active .faq-answer {
+            display: block;
+        }
+
+        .faq-item.active .faq-question {
+            border-bottom: 1px solid #ecf0f1;
+            padding-bottom: 15px;
+        }
+
+        .pricing-section {
+            text-align: center;
+            background: #f8f9fa;
+        }
+
+        .price-tag {
+            font-size: 3em;
+            color: #3498db;
+            font-weight: 700;
+            margin: 30px 0;
+        }
+
+        .guarantee {
+            background: #ecf0f1;
+            padding: 40px;
+            border-radius: 8px;
+            text-align: center;
+            margin: 40px 0;
+        }
+
+        .guarantee h3 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+        }
+
+        .guarantee p {
+            color: #34495e;
+            font-size: 1.05em;
+        }
+
+        footer {
+            background: #2c3e50;
+            color: white;
+            padding: 40px;
+            text-align: center;
+            font-size: 0.9em;
+        }
+
+        footer p {
+            margin: 10px 0;
+            opacity: 0.8;
+        }
+
+        .highlight {
+            color: #3498db;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="header-content">
+        <div class="logo">Sua Máquina de Renda</div>
+        <button class="cta-button" onclick="document.querySelector('.pricing-section').scrollIntoView({behavior: 'smooth'})">Acessar Agora</button>
+    </div>
+</header>
+
+<section class="hero">
+    <div class="hero-content">
+        <h1>Construa Receita Recorrente com Micro SaaS</h1>
+        <p class="hero-subtitle">Um guia estruturado baseado em dados reais e casos de sucesso verificados</p>
+        <button class="cta-button" onclick="document.querySelector('.pricing-section').scrollIntoView({behavior: 'smooth'})">Acessar Guia Completo</button>
+    </div>
+</section>
+
+<div class="container">
+    <section>
+        <h2>Por Que Micro SaaS?</h2>
+        <p class="intro-text">
+            O mercado global de SaaS deve atingir US$ 300 bilhões em 2025. Diferente dos SaaS tradicionais que exigem grandes investimentos, Micro SaaS permite que empreendedores solo criem soluções rentáveis com investimento mínimo.
+        </p>
+        <p class="intro-text">
+            Este guia apresenta uma estrutura comprovada para identificar nichos específicos, validar demanda, desenvolver MVPs usando ferramentas modernas, e estruturar modelos de precificação que funcionam.
+        </p>
+    </section>
+
+    <section>
+        <h2>O Que Você Vai Aprender</h2>
+        <ul class="benefits-list">
+            <li>Análise detalhada dos 7 nichos de Micro SaaS com maior demanda em 2025</li>
+            <li>Metodologia de validação de ideias antes de começar o desenvolvimento</li>
+            <li>Guia passo-a-passo para criar MVP utilizando ferramentas modernas sem código</li>
+            <li>Estrutura de preços com análise de mercado para cada segmento</li>
+            <li>Estratégias comprovadas de aquisição de clientes iniciais</li>
+            <li>Integração com sistemas de pagamento e automação</li>
+            <li>Modelos de escalabilidade para crescimento sustentável</li>
+            <li>Templates e checklists prontos para implementação imediata</li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>A Estrutura em 7 Dias</h2>
+        <div class="process-steps">
+            <div class="step">
+                <div class="step-number">1</div>
+                <div class="step-title">Validação</div>
+                <div class="step-desc">Identificar e validar nicho específico</div>
+            </div>
+            <div class="step">
+                <div class="step-number">2</div>
+                <div class="step-title">Pesquisa</div>
+                <div class="step-desc">Análise de demanda e concorrência</div>
+            </div>
+            <div class="step">
+                <div class="step-number">3</div>
+                <div class="step-title">Desenvolvimento</div>
+                <div class="step-desc">Criar MVP com ferramentas disponíveis</div>
+            </div>
+            <div class="step">
+                <div class="step-number">4</div>
+                <div class="step-title">Integração</div>
+                <div class="step-desc">Conectar pagamentos e automações</div>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <h2>Conteúdo do Guia</h2>
+        <div class="two-column">
+            <div>
+                <h3 style="color: #2c3e50; margin-bottom: 20px;">Capítulos Inclusos</h3>
+                <ul class="benefits-list">
+                    <li>1. Fundamentos de Micro SaaS</li>
+                    <li>2. Análise de 7 Nichos Rentáveis</li>
+                    <li>3. Ferramentas e Stack Tecnológico</li>
+                    <li>4. Estrutura de Validação</li>
+                    <li>5. Desenvolvimento de MVP</li>
+                </ul>
+            </div>
+            <div>
+                <h3 style="color: #2c3e50; margin-bottom: 20px;">Materiais Inclusos</h3>
+                <ul class="benefits-list">
+                    <li>Templates prontos para uso</li>
+                    <li>Checklist de lançamento</li>
+                    <li>Modelo de precificação</li>
+                    <li>Planilha de validação</li>
+                    <li>Acesso a atualizações futuras</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <h2>Casos Reais</h2>
+        <div class="testimonial">
+            <div class="quote">"Implementei a estrutura proposta e em 60 dias havia conquistado 15 clientes com ticket médio de R$ 300. A metodologia é direta e funcional."</div>
+            <div class="author">João M. - Consultor, São Paulo</div>
+        </div>
+    </section>
+
+    <section>
+        <h2>Perguntas Frequentes</h2>
+        <div class="faq">
+            <div class="faq-item" onclick="this.classList.toggle('active')">
+                <div class="faq-question">
+                    <span>É necessário conhecimento técnico?</span>
+                    <span class="faq-icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    Não. O guia utiliza ferramentas modernas que abstraem a complexidade técnica. A metodologia é focada em resolução de problemas de negócio, não em implementação técnica.
+                </div>
+            </div>
+
+            <div class="faq-item" onclick="this.classList.toggle('active')">
+                <div class="faq-question">
+                    <span>Qual é o investimento inicial necessário?</span>
+                    <span class="faq-icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    Zero. Todas as ferramentas recomendadas possuem versão gratuita adequada para desenvolvimento inicial. Custos começam apenas com escala significativa.
+                </div>
+            </div>
+
+            <div class="faq-item" onclick="this.classList.toggle('active')">
+                <div class="faq-question">
+                    <span>Quanto tempo leva para ter receita?</span>
+                    <span class="faq-icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    Seguindo a estrutura proposta, é possível ter validação de mercado em 7 dias e primeiros clientes em 2-3 semanas. Receita recorrente significativa dependde de esforço em marketing.
+                </div>
+            </div>
+
+            <div class="faq-item" onclick="this.classList.toggle('active')">
+                <div class="faq-question">
+                    <span>O guia é atualizado?</span>
+                    <span class="faq-icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    Sim. Você recebe acesso a todas as atualizações futuras sem custo adicional. O mercado de SaaS evolui rapidamente e mantemos o conteúdo atual.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="pricing-section">
+        <h2>Acesso ao Guia</h2>
+        <p style="color: #7f8c8d; font-size: 1.1em; margin-bottom: 30px;">Guia completo com templates, checklists e acesso a atualizações vitalícias</p>
+        <div class="price-tag">R$ 29</div>
+        <p style="color: #7f8c8d; margin-bottom: 30px;">Ou 3x de R$ 12</p>
+        <button class="cta-button" onclick="location.href='https://kirvano.com.br/'" style="font-size: 1.1em; padding: 18px 60px;">Acessar Agora</button>
+        
+        <div class="guarantee">
+            <h3>Garantia de 7 Dias</h3>
+            <p>Se não encontrar valor no guia, oferecemos devolução total sem questionamentos. Sua satisfação é prioridade.</p>
+        </div>
+    </section>
+</div>
+
+<footer>
+    <p><strong>Sua Máquina de Renda</strong></p>
+    <p>Guia estruturado para construir Micro SaaS lucrativo</p>
+    <p>© 2025 — Todos os direitos reservados</p>
+    <p>Garantia de satisfação • Acesso vitalício • Suporte direto</p>
+</footer>
+
+<script>
+    // Smooth scroll para elementos
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                target.scrollIntoView({behavior: 'smooth'});
+            }
+        });
+    });
+</script>
+
+</body>
+</html>
